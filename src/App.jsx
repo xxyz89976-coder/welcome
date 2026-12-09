@@ -67,22 +67,35 @@ function App() {
     }
   }, [])
 
-  const toggleMusic = () => {
-    if (soundOn) {
-      if (audioRef.current) {
-        audioRef.current.pause()
+  const startMusic = () => {
+    if (audioRef.current) return
+    const audio = new Audio(weddingSong)
+    audio.loop = true
+    audio.volume = 0.55
+    audioRef.current = audio
+    audio.play().then(() => {
+      if (audioRef.current === audio) setSoundOn(true)
+    }).catch(() => {
+      if (audioRef.current === audio) {
+        audioRef.current = null
+        setSoundOn(false)
       }
+    })
+  }
+
+  const toggleMusic = () => {
+    if (audioRef.current) {
+      audioRef.current.pause()
       audioRef.current = null
       setSoundOn(false)
       return
     }
-    const audio = new Audio(weddingSong)
-    audio.loop = true
-    audio.volume = 0.55
-    audio.play().then(() => {
-      audioRef.current = audio
-      setSoundOn(true)
-    }).catch(() => setSoundOn(false))
+    startMusic()
+  }
+
+  const openInvitation = () => {
+    setOpened(true)
+    startMusic()
   }
 
   const speakInvitation = () => {
@@ -118,7 +131,7 @@ function App() {
           <span className="door-star">✦</span>
           <p className="eyebrow">YOU'RE OFFICIALLY INVITED</p>
           <h2>Two hearts.<br/><em>One comedy show.</em></h2>
-          <button className="pill-button light" onClick={() => setOpened(true)}>Open the wedding <Heart size={16} fill="currentColor"/></button>
+          <button className="pill-button light" onClick={openInvitation}>Open the wedding <Heart size={16} fill="currentColor"/></button>
         </div>
       </div>
     </div>}
@@ -152,14 +165,15 @@ function App() {
         <div className="hero-bottom"><span>SCROLL TO FALL IN LOVE</span><span>15 · 02 · 2027</span></div>
       </section>
 
-      <section className="intro section-pad">
+      <section className="love-chapter" aria-label="Our story and wedding party">
+      <div className="intro section-pad">
         <p className="eyebrow">ನಮ್ಮ ಪ್ರೀತಿಯ ಕಥೆ · OUR LOVE STORY</p>
         <h2>Some love stories are written<br/>in the <em>stars.</em> Ours was probably<br/>written in the group chat.</h2>
         <p className="intro-note">We found our favourite person. Now we're making it everyone's problem. Come celebrate with us!</p>
         <div className="kan-line">“ಒಟ್ಟಾಗಿ ನಗೋಣ, ಒಟ್ಟಾಗಿ ಬಾಳೋಣ.”</div>
-      </section>
+      </div>
 
-      <section className="story section-pad" id="story">
+      <div className="story section-pad" id="story">
         <div className="section-heading"><p className="eyebrow">CHAPTER 01 — THE PLOT TWIST</p><h2>How it all <em>began</em></h2></div>
         <div className="story-grid">
           <div className="story-image tilt-card"><img src={photo1} alt="The couple standing together" /><span className="image-caption">Exhibit A: suspiciously cute.</span></div>
@@ -171,17 +185,17 @@ function App() {
             <div className="scribble">and the rest<br/>is history <span>♡</span></div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className="fun-band">
+      <div className="fun-band">
         <div className="fun-star">✳</div><p className="eyebrow">A VERY IMPORTANT SCIENTIFIC TEST</p>
         <h2>Who is the <em>romantic</em> one?</h2>
         <p className="fun-desc">The highly qualified wedding committee (us) has conducted absolutely no research.</p>
         <button className="pill-button light" onClick={() => setJoke(['Verdict: both. One gives hugs, the other steals the blanket.','Verdict: 50% romance, 50% “what do you want to eat?”','Verdict: equal love, unequal selfie count.','Verdict: they are both the problem. And the solution.'][Math.floor(Math.random()*4)])}>Reveal the verdict <Sparkles size={16}/></button>
         <div className="verdict" aria-live="polite">{joke}</div>
-      </section>
+      </div>
 
-      <section className="comic-section">
+      <div className="comic-section">
         <div className="comic-heading"><p className="eyebrow">MEET THE MAIN CHARACTERS</p><h2>Two legends.<br/><em>Unlimited comedy.</em></h2></div>
         <div className="comic-cast">
           <motion.div className="comic-card" whileHover={{y:-10,rotate:-2}}>
@@ -194,9 +208,11 @@ function App() {
             <h3>{wedding.groom}</h3><p>Has no idea where the keys are. Always knows where dessert is.</p>
           </motion.div>
         </div>
+      </div>
       </section>
 
-      <section className="gallery section-pad" id="moments">
+      <section className="moments-chapter" aria-label="Wedding moments and activities">
+      <div className="gallery section-pad" id="moments">
         <div className="section-heading center"><p className="eyebrow">CHAPTER 02 — THE PHOTO EVIDENCE</p><h2>Little moments,<br/><em>big feelings.</em></h2><p>Proof that our camera roll is 90% each other.</p></div>
         <div className="photo-grid">
           <motion.figure whileHover={{rotate:-2,y:-8}}><img src={photo2} alt="Couple portrait" /><figcaption>the classic “just one photo”</figcaption></motion.figure>
@@ -204,7 +220,7 @@ function App() {
           <motion.figure whileHover={{rotate:-2,y:-8}}><img src={photo4} alt="A sunny selfie together" /><figcaption>sunshine, but make it us</figcaption></motion.figure>
         </div>
         <div className="gallery-foot"><Camera size={16}/> FOUR PHOTOS. A MILLION MEMORIES. ZERO NORMAL POSES.</div>
-      </section>
+      </div>
 
       <section className="experience-grid">
         <div className="invitation-video">
@@ -239,8 +255,10 @@ function App() {
           <div className="qr-box"><img src={qrUrl} alt={`QR code for ${window.location.href}`} /><span><QrCode size={14}/> Wedding QR</span></div>
         </div>
       </section>
+      </section>
 
-      <section className="wishes-section" id="wishes">
+      <section className="celebration-chapter" aria-label="Wedding celebration details">
+      <div className="wishes-section" id="wishes">
         <div className="wishes-copy">
           <p className="eyebrow">THE GUEST WALL</p><h2>Leave a little<br/><em>love behind.</em></h2>
           <form className="wish-form" onSubmit={addWish}>
@@ -252,18 +270,18 @@ function App() {
         <div className="wish-wall" aria-live="polite">
           {wishes.length === 0 ? <div className="wish-card featured"><span>FROM THE FIRST GUEST</span><p>“May your Wi-Fi be strong and your arguments be short. Congratulations!”</p><strong>— The Wedding Committee</strong></div> : wishes.map(wish => <div className="wish-card" key={wish.id}><p>“{wish.message}”</p><strong>— {wish.name}</strong></div>)}
         </div>
-      </section>
+      </div>
 
-      <section className="countdown-section">
+      <div className="countdown-section">
         <div className="countdown-orbit orbit-one"/><div className="countdown-orbit orbit-two"/>
         <p className="eyebrow">THE COUNTDOWN TO FOREVER</p><h2>Save the <em>date.</em></h2>
         <div className="countdown">
           {[['DAYS',count.days],['HOURS',count.hours],['MINUTES',count.minutes],['SECONDS',count.seconds]].map(([label,value])=><div className="count-box" key={label}><strong>{pad(value)}</strong><span>{label}</span></div>)}
         </div>
         <p className="count-date">{wedding.dateLabel} <span>✦</span> {wedding.kannadaDate}</p>
-      </section>
+      </div>
 
-      <section className="details section-pad" id="details">
+      <div className="details section-pad" id="details">
         <div className="section-heading"><p className="eyebrow">CHAPTER 03 — THE MAIN EVENT</p><h2>Let's make<br/>some <em>memories.</em></h2></div>
         <div className="details-grid">
           <div className="detail-card">
@@ -277,19 +295,20 @@ function App() {
             <div className="detail-icon"><Stars/></div><p className="eyebrow">DRESS CODE</p><h3>Come as you are.</h3><p>Bring your brightest smile, dancing shoes and appetite. Traditional fits are always welcome!</p><span className="dress-note">EXTRA POINTS FOR EXTRA GLAM ✨</span>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className="map-section">
+      <div className="map-section">
         <div className="map-copy"><p className="eyebrow">NO “ARE WE THERE YET?” MOMENTS</p><h2>Find your<br/><em>way to us.</em></h2><p>We've saved you a seat. Now let Google Maps do the driving.</p><button className="pill-button dark" onClick={openMap}>Get directions <ArrowUpRight size={16}/></button></div>
         <div className="map-frame"><div className="map-placeholder"><div className="map-pin-large"><MapPin size={34}/></div><strong>Our wedding venue</strong><span>Tap below to open the exact location shared by the couple.</span><button className="pill-button dark" onClick={openMap}>Open shared location <ArrowUpRight size={15}/></button></div><div className="map-label"><MapPin size={16}/><span>Location link provided</span></div></div>
-      </section>
+      </div>
 
-      <section className="rsvp-section section-pad" id="rsvp">
+      <div className="rsvp-section section-pad" id="rsvp">
         <div className="rsvp-flower">✿</div><p className="eyebrow">CHAPTER 04 — THE HAPPY ENDING (BEGINNING)</p>
         <h2>Our day won't be<br/>the same <em>without you.</em></h2>
         <p>Come for the vows. Stay for the food. Dance like your relatives aren't watching.</p>
         <button className="pill-button light big" onClick={rsvp}>I'll be there! <Heart size={17} fill="currentColor"/></button>
         <span className="rsvp-note">RSVP opens WhatsApp — update the number in src/data.js</span>
+      </div>
       </section>
 
       <footer className="footer">

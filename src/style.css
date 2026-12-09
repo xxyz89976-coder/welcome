@@ -28,3 +28,96 @@
 .wishes-section{display:grid;grid-template-columns:.75fr 1.25fr;gap:8%;padding:110px 8vw;background:#b85d42;color:#fff0df}.wishes-copy h2{font:500 clamp(48px,6vw,72px)/.9 'Cormorant Garamond',serif;margin:0}.wishes-copy h2 em{font-family:'Great Vibes',cursive;color:#f5cf9d}.wish-form{display:flex;flex-direction:column;gap:10px;margin-top:32px}.wish-form input,.wish-form textarea{border:1px solid #ffffff55;background:#ffffff12;color:#fff;padding:14px 16px;outline:none;font:12px 'DM Sans',sans-serif}.wish-form input::placeholder,.wish-form textarea::placeholder{color:#edcfbf}.wish-form textarea{height:100px;resize:vertical}.wish-form .pill-button{align-self:flex-start;margin-top:6px}.wish-wall{max-height:520px;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start;padding-right:5px}.wish-card{min-height:180px;background:#fff3e5;color:#402c24;padding:24px;transform:rotate(-1deg);box-shadow:0 12px 30px #642d1e33}.wish-card:nth-child(even){transform:rotate(1deg)}.wish-card.featured{grid-column:1/-1;background:#f2d39f}.wish-card p{font:500 20px/1.35 'Cormorant Garamond',serif}.wish-card strong{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#9b5d44}
 @media(max-width:800px){.door-hinge{border-width:8px}.comic-cast{grid-template-columns:1fr}.comic-versus{margin:auto}.comic-avatar{height:300px}.experience-grid{grid-template-columns:1fr;padding:75px 6vw}.invitation-video{grid-row:auto}.video-stage{height:330px}.quiz-card,.qr-card{grid-column:auto}.quiz-options{grid-template-columns:1fr}.qr-card{gap:20px}.wishes-section{grid-template-columns:1fr;padding:85px 7vw}.wish-wall{margin-top:20px}.comic-section{padding:85px 7vw}}
 @media(max-width:430px){.comic-avatar{width:230px;height:270px}.comic-avatar span{right:-20px;width:88px;height:88px}.experience-grid{padding:55px 5vw}.invitation-video{padding:18px}.video-stage{height:280px}.video-title strong{font-size:23px}.voice-card{padding:28px}.qr-card{flex-direction:column;align-items:flex-start;padding:28px}.wish-wall{grid-template-columns:1fr}.wish-card.featured{grid-column:auto}.wishes-copy h2{font-size:54px}}
+
+.love-chapter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.love-chapter>.intro,.love-chapter>.story{padding:clamp(54px,6vw,88px) clamp(28px,5vw,76px)}
+.love-chapter>.intro{grid-column:1;display:flex;flex-direction:column;justify-content:center}
+.love-chapter>.story{grid-column:2}
+.love-chapter .story-grid{grid-template-columns:1fr;gap:40px;margin-top:38px}
+.love-chapter .story-image{max-width:290px;margin:auto}
+.love-chapter .story-image img{max-height:330px}
+.love-chapter .story-text{text-align:center}
+.love-chapter .story-text p{margin-left:auto;margin-right:auto}
+.love-chapter>.fun-band{grid-column:1;padding:65px 7vw}
+.love-chapter>.comic-section{grid-column:2;padding:65px 5vw}
+.love-chapter .comic-cast{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:10px;margin-top:32px}
+.love-chapter .comic-avatar{width:min(220px,90%);height:250px}
+.love-chapter .comic-avatar span{right:-23px;width:88px;height:88px;padding:8px;font-size:8px}
+
+.moments-chapter{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch;background:var(--cream)}
+.moments-chapter>.gallery{padding:76px 5vw}
+.moments-chapter .section-heading.center h2{font-size:clamp(42px,4.8vw,64px)}
+.moments-chapter .photo-grid{grid-template-columns:1fr 1fr;gap:12px;margin:38px auto 28px}
+.moments-chapter .photo-grid figure{padding:7px 7px 26px}
+.moments-chapter .photo-grid figure:nth-child(2){grid-column:2;grid-row:span 2;margin-top:0}
+.moments-chapter .photo-grid figure:nth-child(3){margin-top:0}
+.moments-chapter .photo-grid img{height:190px}
+.moments-chapter .photo-grid .photo-tall img{height:390px}
+.moments-chapter .photo-grid figcaption{font-size:17px}
+.moments-chapter>.experience-grid{grid-template-columns:1fr;align-content:start;gap:14px;padding:76px 5vw}
+.moments-chapter .invitation-video{grid-row:auto;padding:22px}
+.moments-chapter .video-stage{height:clamp(250px,28vw,350px)}
+.moments-chapter .voice-card{padding:26px}
+.moments-chapter .voice-icon{margin-bottom:20px}
+.moments-chapter .quiz-card{grid-column:auto;padding:28px}
+.moments-chapter .quiz-card h2{font-size:clamp(34px,4vw,48px);margin:16px 0 22px}
+.moments-chapter .quiz-options{grid-template-columns:1fr;gap:8px}
+.moments-chapter .quiz-options button{padding:13px 15px}
+.moments-chapter .qr-card{grid-column:auto;padding:28px}
+.moments-chapter .qr-box{width:170px}
+.moments-chapter .qr-box img{width:150px;height:150px}
+
+.celebration-chapter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.celebration-chapter>.wishes-section{grid-column:1/-1;padding:78px 8vw}
+.celebration-chapter>.countdown-section{grid-column:1;padding:70px 20px}
+.celebration-chapter .countdown{gap:10px;margin:35px auto 20px}
+.celebration-chapter .count-box{width:clamp(62px,7vw,92px);height:clamp(70px,8vw,96px)}
+.celebration-chapter .count-box strong{font-size:clamp(28px,3vw,38px)}
+.celebration-chapter .countdown-section h2{font-size:clamp(42px,5vw,62px)}
+.celebration-chapter>.details{grid-column:2;padding:70px 4vw}
+.celebration-chapter .details-grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.celebration-chapter .detail-card{min-height:0;padding:24px 18px}
+.celebration-chapter .detail-card:last-child{grid-column:1/-1}
+.celebration-chapter .detail-icon{margin-bottom:18px}
+.celebration-chapter>.map-section{grid-column:1;grid-template-columns:1fr;gap:24px;padding:60px 5vw}
+.celebration-chapter .map-copy h2{font-size:clamp(48px,5vw,62px)}
+.celebration-chapter .map-frame{height:240px;min-height:240px}
+.celebration-chapter>.rsvp-section{grid-column:2;padding:60px 4vw}
+.celebration-chapter .rsvp-section h2{font-size:clamp(38px,4.6vw,66px)}
+
+@media(max-width:900px){
+  .love-chapter,.moments-chapter,.celebration-chapter{grid-template-columns:1fr}
+  .love-chapter>.intro,.love-chapter>.story,.love-chapter>.fun-band,.love-chapter>.comic-section,
+  .moments-chapter>.gallery,.moments-chapter>.experience-grid,
+  .celebration-chapter>.wishes-section,.celebration-chapter>.countdown-section,
+  .celebration-chapter>.details,.celebration-chapter>.map-section,.celebration-chapter>.rsvp-section{grid-column:1}
+  .love-chapter>.intro,.love-chapter>.story{padding:70px 8vw}
+  .moments-chapter>.gallery,.moments-chapter>.experience-grid{padding:70px 7vw}
+  .celebration-chapter>.details{padding:70px 7vw}
+}
+
+@media(max-width:800px){
+  .love-chapter .story-grid{grid-template-columns:1fr;gap:58px}
+  .love-chapter .comic-cast{grid-template-columns:1fr;gap:24px}
+  .love-chapter .comic-versus{margin:auto}
+  .love-chapter .comic-avatar{width:230px;height:270px}
+  .moments-chapter .photo-grid img{height:220px}
+  .moments-chapter .photo-grid .photo-tall img{height:390px}
+  .moments-chapter>.experience-grid{grid-template-columns:1fr}
+  .moments-chapter .invitation-video{grid-row:auto}
+  .moments-chapter .quiz-card,.moments-chapter .qr-card{grid-column:auto}
+  .celebration-chapter .details-grid{grid-template-columns:1fr}
+  .celebration-chapter .detail-card:last-child{grid-column:auto}
+}
+
+@media(max-width:430px){
+  .love-chapter>.intro,.love-chapter>.story,.love-chapter>.fun-band,.love-chapter>.comic-section{padding:58px 7vw}
+  .moments-chapter>.gallery,.moments-chapter>.experience-grid{padding:55px 5vw}
+  .moments-chapter .photo-grid img{height:180px}
+  .moments-chapter .photo-grid .photo-tall img{height:390px}
+  .celebration-chapter>.wishes-section,.celebration-chapter>.countdown-section,
+  .celebration-chapter>.details,.celebration-chapter>.map-section,.celebration-chapter>.rsvp-section{padding:58px 6vw}
+  .celebration-chapter .countdown-section h2{font-size:44px}
+  .celebration-chapter .count-box{width:67px;height:78px}
+  .celebration-chapter .count-box strong{font-size:28px}
+}
